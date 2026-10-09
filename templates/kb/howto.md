@@ -2,10 +2,10 @@ verified: {{DATE}} · budget: 60 lines · commands only · run from repo root
 
 ## start
 
-## probe (login, browser, data read/write)
+## probe (how to see the behavior: UI + login, CLI run, request, or test; probe data)
 
-## per poke (typecheck, lint, format, logic test)
+## per poke (fast checks of the touched area: typecheck, lint, tests)
 
-## ship (gates, PR)
+## ship (= what CI runs; PR)
 
 ## hunt areas (one line per area for the bug hunt)

@@ -1,13 +1,13 @@
 ---
 name: stick-and-poke
-description: Philipp's feature workflow with an AI-only knowledge base per feature in the workspace `.context/kb/<feature>/`. Use when the user says "stick and poke", "stick & poke", "poke", starts or continues work on a big feature by small requests (bugs, features, tweaks), asks to set up or init a kb / work environment for a feature, asks for a bug hunt with an agent team, says "ship", "make it merge ready", or "end of chat" / "we end this chat", or plans a big feature (plan, wireframe). Covers init, the poke loop with kb deltas, bug hunt, ship, end of chat, plan and wireframe.
+description: Feature workflow with an AI-only knowledge base per feature at `.context/kb/<feature>/` in the repo/workspace. Use when the user says "stick and poke", "stick & poke", or "poke"; asks to init / set up a kb or work environment for a feature; plans or wireframes a big feature; or continues a feature that already has a kb by sending small requests (bugs, features, tweaks). Inside such a feature it also covers "bug hunt", "ship" / "make it merge ready", and "end of chat". Covers init, the poke loop with kb deltas, bug hunt, ship, end of chat, plan and wireframe.
 ---
 
 # Stick & Poke
 
-Life cycle of a big feature: **plan** (big model) → **wireframe** (agent team) → **stick & poke** (loop: the owner pokes, you stick it in) → **bug hunt** (agent team) → **ship** → **distill**. Every step reads and writes one memory: the kb at `.context/kb/<feature>/` (AI-only, condensed, gitignored).
+Life cycle of a big feature: **plan** → **wireframe** → **stick & poke** (loop: the owner pokes, you stick it in) → **bug hunt** → **ship** → **distill**. Every step reads and writes one memory: the kb at `.context/kb/<feature>/` (AI-only, condensed, never committed).
 
-Repo instructions (CLAUDE.md, AGENTS.md) always win over this skill. The kb `rules.md` holds the owner's rules for this feature.
+Repo instructions (CLAUDE.md, AGENTS.md, CONTRIBUTING, etc.) always win over this skill. The kb `rules.md` holds the owner's rules for this feature.
 
 ## pick the mode
 
@@ -15,29 +15,31 @@ Repo instructions (CLAUDE.md, AGENTS.md) always win over this skill. The kb `rul
 |---|---|
 | "init / set up kb / work environment for `<feature>`" | **init** below |
 | "stick and poke on `<feature>`", continues a feature, or sends pokes | read `references/stick-and-poke.md`, run the loop |
-| "bug hunt", "test everything" | read `references/bughunt.md` (needs the Workflow tool: "use a workflow") |
-| "ship", "push", "check", "make it merge ready" | read `references/ship.md` |
+| "bug hunt", "test everything" | read `references/bughunt.md` |
+| "ship", "push", "make it merge ready" | read `references/ship.md` |
 | "end of chat", "we end this chat" | read `references/end-of-chat.md` |
 | "plan `<feature>`", "wireframe" | read `references/plan-and-wireframe.md` |
 | writing or condensing kb files | read `references/kb-format.md` |
 
-No feature name given → use the one in `.context/README.md`; none there → ask.
+Generic words ("ship", "push", "bug hunt", "end of chat") take this skill only when the user named it or a kb for the current work exists. Otherwise do the plain task and leave `.context/` alone.
+
+Which feature: the one the user named → else the only dir in `.context/kb/` → else the kb whose state.md branch is the current git branch → else ask.
 
 ## init `<feature>`
-1. From the repo root: `zsh ~/.claude/skills/stick-and-poke/scripts/init.sh <feature> "<one-line purpose>"`. It never overwrites an existing kb.
+1. `sh <this skill's dir>/scripts/init.sh <feature> "<one-line purpose>"` (from any dir inside the repo; it writes at the git root). It never overwrites a kb, and keeps `.context/` out of git via `.git/info/exclude` when no ignore rule covers it.
 2. Fill the kb from evidence, not memory (format: `references/kb-format.md`):
    - INDEX: code roots, committed docs to link (never copy).
    - state: branch, PR, start commands, ports, flags, test data ids, blockers.
    - rules: the repo instructions that matter here as R-lines, the owner's rules, the plan's decisions as D-lines.
-   - map: the files of the feature by layer (`file → job → identifiers`); check each path exists.
-   - howto: start, probe, per poke, ship gates, hunt areas.
+   - map: the files of the feature grouped by the repo's own layers (`file → job → identifiers`); check each path exists.
+   - howto: commands taken from the repo, never guessed. Sources: CI config (`.github/workflows`, `.gitlab-ci.yml`, …) = the ship gates; package scripts / Makefile / justfile / pyproject / Cargo.toml / go.mod = start, test, lint, typecheck; README = setup. Run each per-poke command once; mark the ones not run `(unverified)`.
    - open: milestones, known bugs, questions.
-3. Existing material in `.context` (old handoffs, screenshots, one-off scripts) → move to `.context/_archive/<date>/`, never delete; reusable scripts → `.context/tools/` with fixed paths, tested.
+3. Other material already in `.context/` (old handoffs, screenshots, scripts): list it and ask before moving anything; other tools may own files there. Agreed → `.context/_archive/<date>/`, never delete; reusable scripts → `.context/tools/`, tested.
 4. Report the tree and the start prompt: "Use the stick-and-poke skill on `<feature>`."
 
 ## core rules (all modes)
-- Start reads: INDEX, state, rules only (≤ ~200 lines). Others on demand. Never `_archive/`.
-- Check state.md against reality (`git log -1`, running setup) before trusting it.
-- One poke = triage → locate → evidence before → change → evidence after → commit → kb delta (≤ 5 lines, in place) → report.
-- Owner corrections become D-lines at once. Costly tool quirks become trap lines at once.
+- Start reads: INDEX, state, rules only. Others on demand. Never `_archive/`.
+- Check state.md against reality (`git status`, `git log -1`, the dev setup) before trusting it.
+- The kb is gitignored and per checkout: a new git worktree or clone does not have it. Agents working elsewhere read it by absolute path; only one agent writes it.
+- Every poke follows `references/stick-and-poke.md`: evidence before and after, one commit, a kb delta in place.
 - kb files hold current truth only: no history, no prose, no copies of code or committed docs; stay inside line budgets.

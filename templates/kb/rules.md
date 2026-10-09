@@ -2,6 +2,6 @@ verified: {{DATE}} · budget: 60 lines · R = standing rule, D = decision (numbe
 
 ## standing rules (owner + repo instructions that matter here)
 - R1 never merge; push only on the owner's word
-- R2 per poke: typecheck + lint changed files + probe + one local commit
+- R2 per poke: howto.md § per poke checks + probe + one local commit
 
 ## decisions
