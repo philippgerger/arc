@@ -25,3 +25,4 @@ verified: 2026-10-13 · invariants of the skill (each was a real defect in the o
 - R18 one fact one place: no duplicated skeletons/rules across files; no step numbers that can drift
 - R19 scripts/check.sh is read-only and advisory; new kb hygiene rules go there as checks, not as more skill text
 - R20 the skill never deletes or moves files outside `.context/kb/` on its own (owner 2026-10-13: scratch is used by tools and kb lines; nothing may break or get lost); check.sh reports scratch as info only
+- R21 existing kbs are never mass-rewritten: findings get fixed in touched lines only; condensing never drops R/D lines or still-true traps (owner 2026-10-13)
