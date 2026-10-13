@@ -12,7 +12,8 @@ verified: 2026-10-13 · replace lines, never append versions
 
 ## next
 - owner review of v2; PR when asked
-- switch of the owner's install waits until their running work is finished (owner 2026-10-13): back up `~/.claude/skills/stick-and-poke` outside `skills/`, clone arc to `~/.claude/skills/arc`, move the old folder out; never `git pull` the old folder (the repo rename makes it pull ARC)
+- owner install switched 2026-10-13: `~/.claude/skills/arc` (clone of main); old skill + kb snapshot of all workspaces in `~/.claude/skill-backups/` (rollback: move `stick-and-poke-2026-10-13` back, remove `skills/arc`)
+- update the install: `git -C ~/.claude/skills/arc pull`
 - phase 3 evals (ROADMAP) before sharing widely
 
 ## blockers
