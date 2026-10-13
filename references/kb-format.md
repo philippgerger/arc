@@ -1,31 +1,39 @@
 # kb format (AI-only memory of one feature)
 
-Path: `.context/kb/<feature>/`. Written for agents, not humans. Truth = code; kb = pointers, rules, state.
+Path: `.context/kb/<feature>/` (created by `scripts/init.sh`). Written for agents, not humans. Truth = code; kb = pointers, decisions, traps, state.
 
 ## files (budget in lines; over budget → condense before adding)
-- INDEX.md (20): what, where, file table, active workflow
-- state.md (40): branch, PR, stacks, data, blockers
-- rules.md (60): R = standing rules, D = decisions (numbered, never renumber)
-- map.md (120): `file → job → identifiers`, grouped by layer
+- INDEX.md (20): purpose, code roots, committed docs, extra files
+- state.md (40): branch, PR, dev setup, test data, known red, blockers
+- rules.md (60): R standing rules, D decisions
+- map.md (120): `file → job → identifiers` by layer, `reuse:` lines, flows
 - traps.md (40): `symptom → cause → fix`
 - howto.md (60): commands only
-- open.md (40): B bugs, F ideas, Q questions, P parked; delete when done
+- open.md (40): B bugs, F features/milestones, Q questions for the owner, P parked
+
+An extra file is allowed for one topic too big for lines (research, options): budget 40, listed in INDEX with "read when", deleted once decided (the decision → a D-line).
 
 ## line rules
 - one fact per line, one place per fact; change = replace the line
 - fragments, `key: value`, arrows; real identifiers and paths; no prose, no history, no "we"
-- first line of each file: `verified: <date> · budget: <n> lines`
-- link vault notes by name; never copy vault or code
-- a fact you did not check against code/system → mark `(unverified)`
+- a line stays under ~200 characters; longer → split it, or the detail belongs in code comments or committed docs
+- first line of each file: `verified: <date> · budget: <n> lines`; bump the date when you check the file against reality
+- a fact you did not check against code or the system → `(unverified)`
+- no secrets: test accounts by name, never passwords, tokens, keys or cookies
 
-## new feature skeleton
-```
-mkdir -p .context/kb/<feature>
-INDEX.md   verified · one-line purpose · file table · code roots · workflow
-state.md   branch · PR · stacks · data
-rules.md   R1.. from CLAUDE.md that matter here + Philipp's rules; D1.. from the plan
-map.md     planned/created files by layer
-traps.md   empty
-howto.md   start · probe · per change · ship
-open.md    milestones of the plan as F-lines
-```
+## ids
+- rules.md: `R<n>` and `D<n>` only. open.md: `B<n>`, `F<n>`, `Q<n>`, `P<n>` only. No other prefixes.
+- numbers never get reused or renumbered; one sequence per prefix per feature
+- ids from outside (review findings, tickets) go in the text: `B17 (review #7) …`
+- D-lines may end with `(owner, <date>)`; that is the only date allowed outside `verified:`
+
+## per file
+- state.md: only what the next session needs. Proof of done work, old test decks, past heads → delete.
+- map.md: a `reuse:` line names existing parts to copy patterns from; a flow line is `flow <name>: action → file → file → result`; data: type file + table, never copies.
+- howto.md: one line per command or tool. Usage details live in the tool's header comment, not here.
+- open.md: the next items first, in order.
+
+## files around the kb
+- `.context/tools/`: reusable scripts, each with a one-line usage header; they never read from `scratch/`. Data a tool or kb line needs (fixtures, selections) goes to `.context/tools/data/`.
+- `.context/scratch/`: everything throw-away (proof, logs, probes, dumps). Cleaned at `end`.
+- `.context/_archive/<date>/`: retired material, only after the owner agreed. Never read.

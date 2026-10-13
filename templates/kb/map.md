@@ -1,7 +1,6 @@
-verified: {{DATE}} · budget: 120 lines · one line per file: `file → job → identifiers`, grouped by layer
+verified: {{DATE}} · budget: 120 lines · `file → job → identifiers`, grouped by the repo's own layers (rename the headings)
 
-## model
+## reuse (closest existing features: copy their patterns unless a D-line says no)
+- reuse: (fill)
 
-## render / UI
-
-## API / contracts
+## <layer>

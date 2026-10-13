@@ -1,0 +1,26 @@
+verified: 2026-10-13 · invariants of the skill (each was a real defect in the original; never reintroduce)
+
+## portability
+- R1 scripts are POSIX `sh` (original was zsh-only; zsh missing on stock Linux/CI)
+- R2 no hardcoded install path; refer to "this skill's dir" (personal, project and plugin installs differ)
+- R3 init.sh works from any subdir (cd to `git rev-parse --show-toplevel`)
+- R4 user text into sed is escaped (`\ # &`); feature name: no `/`, no leading `.`
+- R5 handles detached HEAD, missing origin/HEAD (fallback main/master), repo without commits
+- R6 `.context/` kept out of git via `.git/info/exclude` (local), never by editing committed `.gitignore`
+
+## universality
+- R7 no owner names, personal vaults, Conductor, personal skills, pinned model versions; say "the owner", model tiers
+- R8 no stack assumptions: evidence = UI, CLI run, request or test; checks come from howto.md, not `tsc`
+- R9 map layers come from the repo, not a fixed template
+- R10 commands for howto come from CI config + build files, run once, else `(unverified)`
+- R11 optional tools fall back: no workflow/team tool → subagents → sequential
+- R12 generic trigger words (ship, push, bug hunt, end of chat) only act when skill named or a kb exists
+
+## process
+- R13 kb is per checkout: worktree/subagents get the absolute kb path; one writer
+- R14 parallel hunt areas that share app/db state get own probe data or run in sequence
+- R15 ship: merge vs rebase per repo convention; never force-push a shared branch
+- R16 ask before moving other files in `.context/` (other tools may own them)
+- R17 no secrets in kb
+- R18 one fact one place: no duplicated skeletons/rules across files; no step numbers that can drift
+- R19 scripts/check.sh is read-only and advisory; new kb hygiene rules go there as checks, not as more skill text

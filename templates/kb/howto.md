@@ -1,11 +1,11 @@
-verified: {{DATE}} · budget: 60 lines · commands only · run from repo root
+verified: {{DATE}} · budget: 60 lines · commands only, one line each · run from repo root · tool usage lives in the tool's header
 
 ## start
 
-## probe (login, browser, data read/write)
+## probe (see the behavior: UI + login, CLI run, request, or test)
 
-## per poke (typecheck, lint, format, logic test)
+## per poke (fast checks of the touched area: typecheck, lint, tests)
 
-## ship (gates, PR)
+## ship (= what CI runs; PR)
 
-## hunt areas (one line per area for the bug hunt)
+## hunt areas (one line per area)
