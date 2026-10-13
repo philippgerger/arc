@@ -34,6 +34,7 @@ An extra file is allowed for one topic too big for lines (research, options): bu
 - open.md: the next items first, in order.
 
 ## files around the kb
-- `.context/tools/`: reusable scripts, each with a one-line usage header; they never read from `scratch/`. Data a tool or kb line needs (fixtures, selections) goes to `.context/tools/data/`.
-- `.context/scratch/`: everything throw-away (proof, logs, probes, dumps). Cleaned at `end`.
-- `.context/_archive/<date>/`: retired material, only after the owner agreed. Never read.
+- `.context/tools/`: reusable scripts, each with a one-line usage header. New data a new tool needs (fixtures, selections) → `.context/tools/data/`.
+- `.context/scratch/`: new throw-away files (proof, logs, probes, dumps).
+- `.context/_archive/<date>/`: retired material. Never read.
+- Existing files anywhere in `.context/` (incl. scratch): never delete or move them without the owner's ok; tools and kb lines may point to them. kb lines may keep pointing into scratch.

@@ -41,4 +41,5 @@ The work after the plan: the owner sends pokes (bug, feature, tweak, question), 
 - history in the kb ("we tried X, then Y"), prose, copies of code or docs
 - a fix without evidence before and after (tiny pokes: after only)
 - kb updates batched to "later"
-- proof files or reusable data left loose in `.context/` instead of `scratch/` or `tools/`
+- new proof files dropped loose in `.context/` instead of `scratch/`
+- deleting or moving existing files in `.context/` to "clean up" without the owner's ok

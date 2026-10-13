@@ -50,5 +50,6 @@ Which feature: the one named → else the only dir in `.context/kb/` → else th
 - Truth = code. kb = pointers, decisions, traps, state. Check state.md against `git status` / `git log -1` before trusting it.
 - Write the kb per poke, not at the end: chats die without warning.
 - One fact, one line, one place. Current truth only: no history, no prose, no copies of code or docs. Stay inside the budgets.
-- Files: kb lines and tools may point to `.context/kb/` and `.context/tools/` only; proof, screenshots, logs and one-off probes go to `.context/scratch/` and get cleaned at `end`.
+- Files: new proof, screenshots, logs and one-off probes go to `.context/scratch/`; new reusable scripts to `.context/tools/`.
+- Never delete or move files outside `.context/kb/` on your own, in any mode. Old files may be needed by tools, kb lines or other tools in the workspace. Cleanup only when the owner asks, after showing the list.
 - The kb is gitignored and per checkout: worktrees and subagents get the absolute kb path; only the lead agent writes it.
