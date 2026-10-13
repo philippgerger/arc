@@ -1,4 +1,4 @@
-verified: 2026-10-09 · rationale behind v2 ideas that ROADMAP.md lists only as rows · plus proposals not yet in ROADMAP
+verified: 2026-10-13 · rationale behind v2 ideas that ROADMAP.md lists only as rows · plus proposals not yet in ROADMAP
 
 ## precedents (C2)
 - problem: agent builds a working feature in its own style (new dialog, own error handling, new folder) → after ~20 pokes it feels like an app inside the app; most common failure in existing products
@@ -15,13 +15,8 @@ verified: 2026-10-09 · rationale behind v2 ideas that ROADMAP.md lists only as 
 - cold-start test (favorite): end of chat, fresh subagent with only the kb answers 5 questions (where is X, how to run, what was decided on Y, what next, trap with Z); wrong/slow answer = gap, fix now
 - not: transcripts, chat summaries, embeddings, bigger budgets
 
-## command palette (proposal, Q5; not yet in ROADMAP)
-- problem: modes start by pasted long prompts or fuzzy phrases → misfires, harness differences
-- proposal: one entry `/stick-and-poke <mode>` (skills are already slash-invocable with args; zero machinery)
-  - `init <feature>` · `<feature>` (loop) · `plan <feature>` · `hunt` · `ship` · `end` · `status`
-- `status` = only new thing: read-only; branch, checks passed/failed, open B/Q, next suggested poke; most useful once checks.json exists (phase 2)
-- phrases keep working (other harnesses)
-- not: separate `/ship` `/hunt` `/poke` (name clashes, need a plugin) unless shipped with hooks as a plugin in phase 4; not `remember` (loop should catch corrections); not per-step commands
+## command palette
+- built in v2 as `/arc <cmd>` (D11); `status` not built: `/arc <feature>` start + `check` cover it
 
 ## first-round idea table verdicts not in ROADMAP rows
 - product vocabulary (⏳), post-release signal (⏳), flag + rollback in plan step (⏳): kept as later

@@ -1,4 +1,4 @@
-verified: 2026-10-09 · G goal · P owner preference · D decision (· rejected: …) · Q open question (recommendation first). Never renumber.
+verified: 2026-10-13 · G goal · P owner preference · D decision (· rejected: …) · Q open question (recommendation first). Never renumber.
 
 ## goals
 - G1 skill must work on any existing app repo (any stack, any OS, any harness), not only the owner's setup
@@ -18,13 +18,15 @@ verified: 2026-10-09 · G goal · P owner preference · D decision (· rejected:
 - D4 roadmap lives in ROADMAP.md at repo root, never referenced by SKILL.md
 - D5 dev kb (this folder) is committed, not in `.context/` · rejected: `.context/` (gitignored + container is ephemeral → lost)
 - D6 every v2 idea must prevent one named cost C1–C10 (ROADMAP.md) or it is cut
-- D7 do not copy from research: 3 spec docs per feature (Kiro/Spec Kit), personas (BMAD), test-first everywhere, 2–5 min task plans (Superpowers), progress log (Anthropic) · reason: heavy or history
+- D7 research gives ideas only, own wording (resolves Q4) · do not copy from research: 3 spec docs per feature (Kiro/Spec Kit), personas (BMAD), test-first everywhere, 2–5 min task plans (Superpowers), progress log (Anthropic) · reason: heavy or history
 - D8 v2 does not merge before phase 3 evals pass
+- D9 name `arc` = Agent Recall Cache; kb path stays `.context/kb/` so old kbs keep working; "stick and poke" stays a trigger · rejected: new kb path
+- D10 light by default (owner brief 2026-10-13: tiny kb, never hold the AI down, never fight the harness): ceremony scales with poke size; kb never blocks a poke; harness plan mode/todos/memory used as they are · rejected: per-~5-pokes scope review subagent (token cost), model-setup blocks at end
+- D11 commands `/arc init|plan|<feature>|hunt|ship|end|check`; phrases still work (resolves Q5 without `status`)
+- D12 hygiene from the bcp example: proof → scratch/, reused data → tools/data/, tools never read scratch/, ids fixed per file, lines ≤ ~200 chars, end cleans scratch
+- D13 `scripts/check.sh` read-only, advisory (exit 1 on findings) instead of more text rules · resolves the kb-check.sh row of ROADMAP
+- D14 cut from v2: checks.json/EARS, I-lines file, `_repo/` shared layer, cold-start test each end · reason: weight per session > value; R-lines and harness memory cover most of it
 
 ## open questions (recommendation first)
-- Q1 checks file: JSON (Anthropic: models overwrite JSON less) · or Markdown (matches kb)
-- Q2 traps: all in `_repo/` · or also a feature section
-- Q3 precedents: agent picks, owner vetoes · or agent asks first
-- Q4 Superpowers wording: ideas only, own words · or copy with MIT credit
-- Q5 command palette: add to ROADMAP (single `/stick-and-poke <mode>` in phase 1, `status` in phase 2, short commands phase 4) · or not
-- Q6 open a PR for `improve/universal-repo-fit` now · or after phase 1
+- Q3 precedents (`reuse:` lines): agent picks, owner vetoes (built this way) · or agent asks first
+- Q7 rename the GitHub repo to `arc` · or keep `stick-and-poke` (install path is `~/.claude/skills/arc` either way)

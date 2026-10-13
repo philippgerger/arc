@@ -1,10 +1,8 @@
-verified: {{DATE}} · budget: 40 lines · remove a line when done · B bug, F idea, Q question, P parked
+verified: {{DATE}} · budget: 40 lines · B bug · F feature/milestone · Q question for the owner · P parked · delete a line when done · never reuse a number
 
-## next
+## next (in order)
 
 ## bugs
-
-## ideas
 
 ## questions
 

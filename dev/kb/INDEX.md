@@ -1,4 +1,4 @@
-verified: 2026-10-09 · scope: developing the stick-and-poke skill itself (not used by the skill at runtime)
+verified: 2026-10-13 · scope: developing the arc skill (formerly stick-and-poke) itself (not used by the skill at runtime)
 read: this file, then state.md, then decisions.md. Others when the task needs them.
 
 | file | holds | read when |
@@ -9,7 +9,7 @@ read: this file, then state.md, then decisions.md. Others when the task needs th
 | research.md | similar tools: facts, what we take, what we skip, sources | before proposing new ideas |
 | ideas.md | ideas + rationale not in ROADMAP.md: precedents, kb enrichment, command palette | when working on v2 |
 | traps.md | environment/tool traps hit while working on this repo | before running git or scripts |
-| howto.md | how to test init.sh and the skill | before verifying a change |
+| howto.md | how to test init.sh, check.sh and the skill text | before verifying a change |
 
 plan (idea list, phases, layout v2): `../../ROADMAP.md` (one place; not copied here)
-skill entry: `../../SKILL.md` · references: `../../references/` · script: `../../scripts/init.sh`
+skill entry: `../../SKILL.md` · references: `../../references/` · scripts: `../../scripts/init.sh`, `check.sh` · human docs: `../../README.md`

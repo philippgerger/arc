@@ -1,4 +1,4 @@
-verified: 2026-10-09 · invariants of the skill (each was a real defect in the original; never reintroduce)
+verified: 2026-10-13 · invariants of the skill (each was a real defect in the original; never reintroduce)
 
 ## portability
 - R1 scripts are POSIX `sh` (original was zsh-only; zsh missing on stock Linux/CI)
@@ -23,3 +23,4 @@ verified: 2026-10-09 · invariants of the skill (each was a real defect in the o
 - R16 ask before moving other files in `.context/` (other tools may own them)
 - R17 no secrets in kb
 - R18 one fact one place: no duplicated skeletons/rules across files; no step numbers that can drift
+- R19 scripts/check.sh is read-only and advisory; new kb hygiene rules go there as checks, not as more skill text

@@ -1,0 +1,75 @@
+#!/bin/sh
+# Read-only health check of the ARC kbs in this checkout. Reports problems; never writes.
+# usage: sh check.sh [feature]   (from anywhere inside the repo; no feature = all kbs)
+# exit: 0 clean · 1 findings · 2 no kb / not a repo
+root=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not inside a git repo"; exit 2; }
+cd "$root" || exit 2
+[ -d .context/kb ] || { echo "no .context/kb in $root"; exit 2; }
+if [ -n "$1" ] && [ ! -d ".context/kb/$1" ]; then echo "no kb: .context/kb/$1"; exit 2; fi
+
+n=0
+warn() { echo "  ! $*"; n=$((n + 1)); }
+budget_of() {
+  b=$(head -n 1 "$1" | sed -n 's/.*budget: *\([0-9][0-9]*\).*/\1/p')
+  if [ -n "$b" ]; then echo "$b"; return; fi
+  case $(basename "$1") in INDEX.md) echo 20;; rules.md) echo 60;; map.md) echo 120;; howto.md) echo 60;; *) echo 40;; esac
+}
+# ids that start a line (`- X12 …`; `- X12: …` is a reference): wrong prefixes and duplicates
+check_ids() { # file allowed-prefixes
+  [ -f "$1" ] || return 0
+  ids=$(sed -n 's/^- *\([A-Z][A-Z]*[0-9][0-9]*\) .*/\1/p' "$1")
+  bad=$(printf '%s\n' "$ids" | grep -vE "^[$2][0-9]+$" | grep -v '^$' | tr '\n' ' ')
+  [ -n "$bad" ] && warn "$(basename "$1"): ids outside $2: $bad"
+  dup=$(printf '%s\n' "$ids" | grep -v '^$' | sort | uniq -d | tr '\n' ' ')
+  [ -n "$dup" ] && warn "$(basename "$1"): duplicate ids: $dup"
+  return 0
+}
+
+for kb in .context/kb/${1:-*}; do
+  [ -d "$kb" ] || continue
+  case $(basename "$kb") in _*) continue;; esac
+  echo "kb $(basename "$kb")"
+  for f in INDEX state rules map traps howto open; do [ -f "$kb/$f.md" ] || warn "$f.md missing"; done
+
+  for p in "$kb"/*.md; do
+    f=$(basename "$p")
+    case $(head -n 1 "$p") in verified:*) ;; *) warn "$f: first line is not 'verified: …'";; esac
+    lines=$(wc -l < "$p" | tr -d ' '); budget=$(budget_of "$p")
+    [ "$lines" -gt "$budget" ] && warn "$f: $lines lines, budget $budget → condense"
+    long=$(awk 'length($0) > 200' "$p" | wc -l | tr -d ' ')
+    [ "$long" -gt 0 ] && warn "$f: $long lines over 200 chars → split or shorten"
+    case $f in INDEX.md|state.md|rules.md|map.md|traps.md|howto.md|open.md) ;;
+      *) grep -q "$f" "$kb/INDEX.md" 2>/dev/null || warn "$f: extra file not listed in INDEX.md";; esac
+    case $f in open.md) ;;
+      *) s=$(grep -c '\.context/scratch/[^`[:space:]]' "$p"); [ "$s" -gt 0 ] && warn "$f: $s lines point into scratch/ → move the file to tools/ (or tools/data/)";; esac
+    grep -inE '(password|passwd|secret|token|api[_-]?key)[a-z_]*[[:space:]]*[:=][[:space:]]*[^[:space:]<(`]{8,}' "$p" >/dev/null \
+      && warn "$f: looks like a secret value → keep names only"
+  done
+
+  check_ids "$kb/rules.md" RD
+  check_ids "$kb/open.md" BFQP
+
+  # repo-root paths in map.md must exist (skip planned lines and paths relative to a code root)
+  if [ -f "$kb/map.md" ]; then
+    missing=$(grep -v '(planned)' "$kb/map.md" | grep -oE '`[^` ]+`' | tr -d '`' \
+      | grep '/' | grep -vE '[<>*{}:]|\.\.\.|…' | grep -E '(/$|\.[A-Za-z0-9]+$)' | sed 's#^\./##' | sort -u \
+      | while read -r path; do [ -e "${path%%/*}" ] && [ ! -e "$path" ] && echo "$path"; done)
+    [ -n "$missing" ] && warn "map.md: paths not found: $(echo "$missing" | tr '\n' ' ')"
+  fi
+done
+
+echo "workspace .context"
+if [ -d .context/scratch ]; then
+  size=$(du -sk .context/scratch | cut -f1)
+  [ "$size" -gt 204800 ] && warn "scratch/ is $((size / 1024)) MB → clean at end (delete what no open kb line needs)"
+fi
+loose=$(find .context -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' -o -name '*.log' -o -name '*.zip' -o -name '*.json' \) | wc -l | tr -d ' ')
+[ "$loose" -gt 0 ] && warn "$loose proof/data files loose in .context/ → scratch/ (throw-away) or tools/data/ (reused)"
+if [ -d .context/tools ]; then
+  t=$(grep -l 'scratch/' .context/tools/* 2>/dev/null | tr '\n' ' ')
+  [ -n "$t" ] && warn "tools read from scratch/ (breaks when scratch is cleaned): $t"
+fi
+git ls-files --error-unmatch .context >/dev/null 2>&1 && warn "files under .context are tracked by git"
+
+if [ "$n" -eq 0 ]; then echo "ok"; exit 0; fi
+echo "$n finding(s)"; exit 1
