@@ -12,7 +12,7 @@ verified: 2026-10-13 · replace lines, never append versions
 
 ## next
 - owner review of v2; PR when asked
-- owner installs as `~/.claude/skills/arc` (today: `~/.claude/skills/stick-and-poke`, a clone of old main)
+- switch of the owner's install waits until their running work is finished (owner 2026-10-13): back up `~/.claude/skills/stick-and-poke` outside `skills/`, clone arc to `~/.claude/skills/arc`, move the old folder out; never `git pull` the old folder (the repo rename makes it pull ARC)
 - phase 3 evals (ROADMAP) before sharing widely
 
 ## blockers

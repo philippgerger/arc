@@ -1,5 +1,5 @@
 #!/bin/sh
-# Read-only health check of the ARC kbs in this checkout. Reports problems; never writes.
+# Read-only health check of the ARC kbs in this checkout. Reports problems; never writes, deletes or moves anything.
 # usage: sh check.sh [feature]   (from anywhere inside the repo; no feature = all kbs)
 # exit: 0 clean · 1 findings · 2 no kb / not a repo
 root=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not inside a git repo"; exit 2; }
@@ -9,6 +9,7 @@ if [ -n "$1" ] && [ ! -d ".context/kb/$1" ]; then echo "no kb: .context/kb/$1"; 
 
 n=0
 warn() { echo "  ! $*"; n=$((n + 1)); }
+info() { echo "  i $*"; }   # fyi only: not a finding, nothing to fix on your own
 budget_of() {
   b=$(head -n 1 "$1" | sed -n 's/.*budget: *\([0-9][0-9]*\).*/\1/p')
   if [ -n "$b" ]; then echo "$b"; return; fi
@@ -41,7 +42,7 @@ for kb in .context/kb/${1:-*}; do
     case $f in INDEX.md|state.md|rules.md|map.md|traps.md|howto.md|open.md) ;;
       *) grep -q "$f" "$kb/INDEX.md" 2>/dev/null || warn "$f: extra file not listed in INDEX.md";; esac
     case $f in open.md) ;;
-      *) s=$(grep -c '\.context/scratch/[^`[:space:]]' "$p"); [ "$s" -gt 0 ] && warn "$f: $s lines point into scratch/ → move the file to tools/ (or tools/data/)";; esac
+      *) s=$(grep -c '\.context/scratch/[^`[:space:]]' "$p"); [ "$s" -gt 0 ] && info "$f: $s lines point into scratch/ (keep those files)";; esac
     grep -inE '(password|passwd|secret|token|api[_-]?key)[a-z_]*[[:space:]]*[:=][[:space:]]*[^[:space:]<(`]{8,}' "$p" >/dev/null \
       && warn "$f: looks like a secret value → keep names only"
   done
@@ -61,13 +62,13 @@ done
 echo "workspace .context"
 if [ -d .context/scratch ]; then
   size=$(du -sk .context/scratch | cut -f1)
-  [ "$size" -gt 204800 ] && warn "scratch/ is $((size / 1024)) MB → clean at end (delete what no open kb line needs)"
+  [ "$size" -gt 204800 ] && info "scratch/ is $((size / 1024)) MB (cleanup only if the owner asks)"
 fi
 loose=$(find .context -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' -o -name '*.log' -o -name '*.zip' -o -name '*.json' \) | wc -l | tr -d ' ')
-[ "$loose" -gt 0 ] && warn "$loose proof/data files loose in .context/ → scratch/ (throw-away) or tools/data/ (reused)"
+[ "$loose" -gt 0 ] && info "$loose proof/data files at the top of .context/ (new ones → scratch/)"
 if [ -d .context/tools ]; then
   t=$(grep -l 'scratch/' .context/tools/* 2>/dev/null | tr '\n' ' ')
-  [ -n "$t" ] && warn "tools read from scratch/ (breaks when scratch is cleaned): $t"
+  [ -n "$t" ] && info "tools that read from scratch/ (keep scratch): $t"
 fi
 git ls-files --error-unmatch .context >/dev/null 2>&1 && warn "files under .context are tracked by git"
 

@@ -29,7 +29,7 @@ Update with `git -C ~/.claude/skills/arc pull`. Using the old name? Rename the f
 | `/arc <feature>` | starts or continues a chat on the feature; then just send your pokes |
 | `/arc hunt` | bug hunt over the feature (agent team if your harness has one) |
 | `/arc ship` | rebase/merge base, run CI gates, scope review, push, PR body from the kb |
-| `/arc end` | writes what's left into the kb, cleans scratch, gives you the next-chat prompt |
+| `/arc end` | writes what's left into the kb, gives you the next-chat prompt (never deletes files) |
 | `/arc check` | read-only kb health check (budgets, dead paths, ids, scratch size) |
 
 Plain phrases work too ("continue checkout-v2", "bug hunt", "we end this chat").
@@ -60,7 +60,7 @@ Each poke: the AI triages it (tiny / normal / large), finds the code via the map
     howto.md   (60)   start, probe, per-poke checks, CI gates, hunt areas
     open.md    (40)   B bugs · F features · Q questions · P parked
   tools/              reusable scripts (probes, seeds)
-  scratch/            throw-away proof, logs; cleaned at /arc end
+  scratch/            proof, logs, probes (kept; only cleaned when you ask)
 ```
 
 Numbers are line budgets. A new chat reads only INDEX, state and rules (~150 lines); the rest loads on demand. Lines hold current truth only: no history, no prose, no copies of code.
@@ -70,6 +70,8 @@ Numbers are line budgets. A new chat reads only INDEX, state and rules (~150 lin
 **Is the kb committed?** No. It's AI working memory, kept out of git via `.git/info/exclude` (your `.gitignore` is not touched). Lasting knowledge goes into your real docs at ship time.
 
 **New worktree or Conductor workspace?** The kb lives in one checkout. Copy it over: `sh ~/.claude/skills/arc/scripts/init.sh <feature> --from <old checkout>/.context/kb/<feature>`.
+
+**Does it delete files?** No. Outside its own kb notes, ARC never deletes or moves files in `.context/` (scratch included). It only cleans up when you ask, and shows the list first. `/arc check` only reads.
 
 **Does it commit or push on its own?** One local commit per poke by default (change rule R2 in `rules.md` if you don't want that). It pushes only when you say so and never merges.
 

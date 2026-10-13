@@ -11,4 +11,4 @@
 - sync the base branch; new branch for the next block
 - lasting knowledge of how the system works → the repo's committed docs, not the kb
 - kb: reset state.md; open.md keeps only real open items; map.md stays; rules.md keeps R + still-valid D
-- feature done for good → ask, then move the kb to `.context/_archive/<date>/<feature>/`
+- feature done for good → the owner may ask to move the kb to `.context/_archive/<date>/<feature>/`; never on your own
