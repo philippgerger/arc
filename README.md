@@ -15,7 +15,7 @@ It is an extra, not a process. Your repo's CLAUDE.md / AGENTS.md, your harness (
 ## Install
 
 ```sh
-git clone https://github.com/philippgerger/stick-and-poke.git ~/.claude/skills/arc
+git clone https://github.com/philippgerger/arc.git ~/.claude/skills/arc
 ```
 
 Update with `git -C ~/.claude/skills/arc pull`. Using the old name? Rename the folder `~/.claude/skills/stick-and-poke` to `~/.claude/skills/arc`. Existing kbs keep working.

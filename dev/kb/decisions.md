@@ -29,4 +29,3 @@ verified: 2026-10-13 · G goal · P owner preference · D decision (· rejected:
 
 ## open questions (recommendation first)
 - Q3 precedents (`reuse:` lines): agent picks, owner vetoes (built this way) · or agent asks first
-- Q7 rename the GitHub repo to `arc` · or keep `stick-and-poke` (install path is `~/.claude/skills/arc` either way)

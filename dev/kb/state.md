@@ -1,7 +1,7 @@
 verified: 2026-10-13 · replace lines, never append versions
 
 ## repo / branch
-- repo: github.com/philippgerger/stick-and-poke (private; co-workers need access) · base `main` (6df1448 = original skill)
+- repo: github.com/philippgerger/arc (renamed from stick-and-poke; private; co-workers need access) · base `main` (6df1448 = original skill)
 - branch `improve/universal-repo-fit`: v1 portability fixes + ROADMAP + dev kb (merged into the v2 branch)
 - branch `philippgerger/rl3c3`: v2 = rename to ARC + light-by-default + check.sh + README (D9-D14)
 
