@@ -3,7 +3,7 @@
 Prompt: `/arc end` or "we end this chat".
 
 1. kb delta for anything not yet written (`references/loop.md` step 7); bump `verified:` on files you checked.
-2. `sh <skill dir>/scripts/check.sh <feature>`; fix the `!` findings inside the kb (condense, correct dead paths). Existing ids stay as they are (never renumber); new lines use the right prefixes. `i` lines are info only.
+2. `sh <skill dir>/scripts/check.sh <feature>`. Fix findings only in lines you wrote or touched this session, plus dead paths in map.md (correct the path; delete the line only if the file is gone for good). Older findings: list them in the report, no mass rewrite unless the owner asks. Existing ids stay (never renumber). `i` lines are info only.
 3. state.md true: branch, `git log -1`, PR state, dev setup, test data, blockers. Uncommitted work: commit it if it is a finished step, else write one state.md line on what is half done and why.
 4. Files: delete or move nothing. A probe from this session worth reusing → copy it to `.context/tools/` + one line in howto.md. Scratch looks big → mention it in the report; the owner decides.
 5. Show the next-session prompt, ready to copy:

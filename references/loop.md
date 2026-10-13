@@ -27,7 +27,7 @@ The work after the plan: the owner sends pokes (bug, feature, tweak, question), 
 8. REPORT: what changed, check met or not, the proof, flags the owner's rules ask for, open calls. Short.
 
 ## during the session
-- every ~10 pokes or when a file feels long: `sh <skill dir>/scripts/check.sh <feature>`, condense what it reports.
+- every ~10 pokes or when a file feels long: `sh <skill dir>/scripts/check.sh <feature>`; fix what is in lines you touched (rules: `references/end.md` step 2).
 - scope grows inside a poke → name it, add it to open.md, ask.
 - many open bugs or before ship: `references/hunt.md`. Merge ready: `references/ship.md`. Session end: `references/end.md`.
 

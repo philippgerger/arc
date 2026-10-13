@@ -3,6 +3,8 @@
 Path: `.context/kb/<feature>/` (created by `scripts/init.sh`). Written for agents, not humans. Truth = code; kb = pointers, decisions, traps, state.
 
 ## files (budget in lines; over budget → condense before adding)
+
+Condense = shorter wording, merged duplicates, done items out. Never drop an R-line, a D-line (or its `rejected:`), or a trap that is still true; if they do not fit, tell the owner instead.
 - INDEX.md (20): purpose, code roots, committed docs, extra files
 - state.md (40): branch, PR, dev setup, test data, known red, blockers
 - rules.md (60): R standing rules, D decisions
