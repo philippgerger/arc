@@ -1,4 +1,4 @@
-verified: 2026-10-13 · commands only · run from repo root
+verified: 2026-10-14 · commands only · run from repo root
 
 ## test scripts (scratch repos; run with `sh` and `dash`; all must behave as noted)
 - setup: `S=$(mktemp -d); git -C $S init -q -b main repo; git -C $S/repo commit -q --allow-empty -m init; mkdir $S/repo/sub`
@@ -13,9 +13,11 @@ verified: 2026-10-13 · commands only · run from repo root
 - check fresh kb: `check.sh feat-a` → `ok`, exit 0
 - check seeded faults (dup `D1`, prefix `X2`, missing map path, `api_key: <long value>`, png in `.context/`, tool reading `scratch/`) → each reported, exit 1
 - check real kb read-only: any repo with `.context/kb/` → findings only, `git status` unchanged
+- check stale infos: `verified: 2026-01-01` in a file → `i … over 30 days ago`; state.md `- branch: \`other\`` → `i state.md: branch …`; map.md without `reuse:` → `i map.md: no reuse: line`; all three never change the exit code
 
 ## check the skill text
 - no personal/stack leftovers: `grep -rniE "philipp|vault|conductor|zsh|tsc|opus|sonnet|haiku|scope-drift|use a workflow|stick-and-poke\.md|bughunt|end-of-chat" references templates scripts` → no output (SKILL.md may name "stick and poke" as legacy trigger only)
 
-## evals (phase 3, not built yet)
-- plan: init + 3 pokes on a Python CLI, a web app, a Go service; score howto commands run, map paths exist, fresh session resumes from kb alone; use skill-creator eval harness
+## evals (run for v3, repeat after a rule change)
+- script: `/arc init` → `/arc plan` → 3 pokes → `/arc hunt` → `/arc end`, headless `claude -p` turns in a throwaway worktree, old skill vs new skill, same prompts; then init + 1 poke in a bare repo
+- measure: tool calls and context tokens before the first code edit (mine the transcript in `~/.claude/projects/`), errors, kb tree, `check.sh` on the result; record in evidence.md § evals

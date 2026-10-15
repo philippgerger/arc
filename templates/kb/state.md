@@ -2,7 +2,7 @@ verified: {{DATE}} · budget: 40 lines · current truth only: replace lines, nev
 
 ## branch / PR
 - branch: `{{BRANCH}}` · base `{{BASE}}` · head `{{HEAD}}`
-- PR: none
+- PR: none · ticket: none
 
 ## dev setup
 - (start commands, ports, flags; or "see howto.md § start")

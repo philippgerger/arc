@@ -10,6 +10,15 @@ if [ -n "$1" ] && [ ! -d ".context/kb/$1" ]; then echo "no kb: .context/kb/$1"; 
 n=0
 warn() { echo "  ! $*"; n=$((n + 1)); }
 info() { echo "  i $*"; }   # fyi only: not a finding, nothing to fix on your own
+days_of() { # YYYY-MM-DD → days since 1970-01-01 (civil calendar, POSIX arithmetic only)
+  y=${1%%-*}; r=${1#*-}; m=${r%%-*}; d=${r#*-}; m=${m#0}; d=${d#0}
+  [ "$m" -le 2 ] && y=$((y - 1))
+  era=$((y / 400)); yoe=$((y - era * 400)); mp=$(((m + 9) % 12))
+  doy=$(((153 * mp + 2) / 5 + d - 1)); doe=$((yoe * 365 + yoe / 4 - yoe / 100 + doy))
+  echo $((era * 146097 + doe - 719468))
+}
+today=$(days_of "$(date +%Y-%m-%d)")
+cur_branch=$(git branch --show-current 2>/dev/null)
 budget_of() {
   b=$(head -n 1 "$1" | sed -n 's/.*budget: *\([0-9][0-9]*\).*/\1/p')
   if [ -n "$b" ]; then echo "$b"; return; fi
@@ -35,6 +44,8 @@ for kb in .context/kb/${1:-*}; do
   for p in "$kb"/*.md; do
     f=$(basename "$p")
     case $(head -n 1 "$p") in verified:*) ;; *) warn "$f: first line is not 'verified: …'";; esac
+    v=$(head -n 1 "$p" | sed -n 's/^verified: *\([0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\).*/\1/p')
+    [ -n "$v" ] && [ $((today - $(days_of "$v"))) -gt 30 ] && info "$f: verified $v, over 30 days ago → check it against the code before you trust it"
     lines=$(wc -l < "$p" | tr -d ' '); budget=$(budget_of "$p")
     [ "$lines" -gt "$budget" ] && warn "$f: $lines lines, budget $budget → condense"
     long=$(awk 'length($0) > 200' "$p" | wc -l | tr -d ' ')
@@ -49,6 +60,13 @@ for kb in .context/kb/${1:-*}; do
 
   check_ids "$kb/rules.md" RD
   check_ids "$kb/open.md" BFQP
+
+  # stale state: the branch line of state.md vs the checked-out branch (info: a kb may serve a worktree)
+  if [ -f "$kb/state.md" ]; then
+    b=$(sed -n 's/^- branch: *`\([^`]*\)`.*/\1/p' "$kb/state.md" | head -n 1)
+    [ -n "$b" ] && [ -n "$cur_branch" ] && [ "$b" != "$cur_branch" ] && info "state.md: branch \`$b\` is not the current branch \`$cur_branch\` → check state.md"
+  fi
+  [ -f "$kb/map.md" ] && ! grep 'reuse:' "$kb/map.md" | grep -qv '(fill)' && info "map.md: no reuse: line (name 1-3 existing features whose patterns this feature copies)"
 
   # repo-root paths in map.md must exist (skip planned lines and paths relative to a code root)
   if [ -f "$kb/map.md" ]; then

@@ -2,7 +2,7 @@ verified: 2026-10-13 · rationale behind v2 ideas that ROADMAP.md lists only as 
 
 ## precedents (C2)
 - problem: agent builds a working feature in its own style (new dialog, own error handling, new folder) → after ~20 pokes it feels like an app inside the app; most common failure in existing products
-- how: before building, find 2–3 closest existing features; record patterns across UI, logic, data, errors, tests
+- how: before building, find 2 to 3 closest existing features; record patterns across UI, logic, data, errors, tests
 - example: CSV export copies PDF export → `precedent: export/pdf → ExportDialog, jobs/queue.ts, useToast` in map.md
 - rule: copy the precedent unless a D-line says otherwise; owner can mark legacy as don't-copy (D-line)
 - open: Q3 (agent picks vs asks)

@@ -1,58 +1,27 @@
-verified: 2026-10-09 · similar tools (researched 2026-10-09) · take = goes into v2 · skip = deliberately not copied
-finding: none combines a small-request loop on an existing product with a budgeted memory. Our edge: budgets, current-truth-only, D-lines, poke loop.
+verified: 2026-10-14 · similar tools and sources · round 1 2026-10-09 (7 tools, each read), round 2 2026-10-14 (three cheap agents searched, the lead read the 9 marked ★ itself) · adopted = in v3 · rejected = not copied, with the reason
+finding (both rounds): none combines a small-request loop on an existing product with a budgeted, owner-decision memory. Our edge: budgets, current-truth-only, D-lines with rejected options, the poke loop.
 
-## Anthropic: long-running agent harness (closest match)
-- what: initializer session writes `init.sh`, `claude-progress.txt`, feature list (JSON), first commit; each later session does one feature
-- facts: feature list ~200 entries {category, description, steps, passes}; all start failing; agent may only flip `passes`; "unacceptable to remove or edit tests"; JSON chosen because models overwrite it less than Markdown
-- facts: session start = pwd, git log + progress, pick top failing feature, run init.sh, smoke test before new work
-- facts: end each session clean and mergeable; compaction alone not enough; e2e via browser automation beat unit tests/curl
-- take: checks.json flag-only · smoke test at start · clean-state end rule · probe scripts
-- skip: progress log (history; git log covers it)
-- src: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+## round 2 (2026-10-14)
+| source | url | core idea | verdict for ARC | evidence it works |
+|---|---|---|---|---|
+| ★ Anthropic: effective harnesses for long-running agents | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents | progress file + feature list + init.sh; each session reads git log and notes, runs a smoke test first, ends clean | adopted (already in v2): start = state vs git, dev setup check; end = clean state · rejected: JSON feature list, progress log (history; git log covers it) | Anthropic internal runs; "model is less likely to overwrite JSON" |
+| ★ Anthropic: effective context engineering | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | notes outside the window, just-in-time loading by lightweight identifiers, compaction loses subtle context | adopted (confirms): kb = pointers, read on demand · rejected: nothing new | Anthropic evals (claims, no public numbers) |
+| ★ Cognition: don't build multi-agents | https://cognition.com/blog/dont-build-multi-agents | share full traces, "actions carry implicit decisions"; compression into key decisions is hard and needs a tuned model | adopted (confirms): D-lines keep the decision and the rejected option; hunt runs sequential by default · rejected: full-trace handoff (history, no budget) | Devin production experience; opinion plus practice |
+| ★ STALE benchmark (arXiv 2605.06527) | https://arxiv.org/abs/2605.06527 | agents fail to see that a later fact invalidates an earlier memory (implicit conflict); best model 55.2 % | adopted: "code wins over a kb line; fix the line"; `verified:` age info in check.sh · rejected: CUPMem state consolidation (needs a system, not a skill) | 400 expert-validated scenarios, 1,200 queries |
+| ★ GitHub Copilot memory | https://docs.github.com/en/copilot/concepts/agents/copilot-memory | repo facts carry citations, validated against the current branch; unused facts deleted after 28 days | adopted: check.sh validates map paths (v2) and the state.md branch (v3) · rejected: 28-day deletion (an unused trap can be the most valuable line; info only) | GitHub product docs; no numbers |
+| ★ Claude Code memory (CLAUDE.md, auto memory) | https://code.claude.com/docs/en/memory | MEMORY.md index + one topic file each; only the first 200 lines / 25 KB of the index load; `modified` timestamp per file; `/doctor prompt-audit` finds stale instructions | adopted (confirms): INDEX + budgets + `verified:`; harness memory holds one pointer to the kb · rejected: feature facts in auto memory (double place) | Anthropic docs; load limit is a hard fact |
+| ★ Cursor memories (docs page now merged into rules) | https://cursor.com/docs/context/rules · https://localskills.sh/blog/cursor-memories-guide | a sidecar model extracts memories; the user approves each one; rules stay prescribed | adopted (confirms): D-lines are the owner's words, written when the owner decides · rejected: background extraction (invisible memory) | Cursor product; forum reports of lost memories |
+| ★ claude-continuity-kit | https://github.com/reallyunintented/claude-continuity-kit | hooks: SessionStart surfaces the last handoff, SessionEnd snapshots git state; handoff = decided, rejected, next, not-to-do | adopted (confirms): end.md writes decided, rejected, next · rejected: hooks (0 stars, no evidence, harness-specific; ROADMAP phase 4 keeps the idea) | none (0 stars, 6 commits) |
+| ★ claude-mem (skills.sh) | https://www.skills.sh/terminalskills/skills/claude-mem | capture sessions, compress with AI, inject at start | rejected: transcript compression = history; injection cost unknown (D1) | 25 installs, 166 stars on the parent repo |
+| Cline Memory Bank | https://docs.cline.bot/best-practices/memory-bank | six files, all read at every start, manual "update memory bank" | rejected: mandatory read-all (budgets do the same with less text); manual update (per-poke delta instead) | docs only |
+| Kiro steering + specs | https://kiro.dev/docs/cli/steering/ | always-loaded steering files, generated from the repo at init; specs per feature | adopted (v2): init fills from the repo · rejected: three spec docs per feature (D7) | AWS product |
+| Devin knowledge + playbooks | https://docs.devin.ai/ | org knowledge auto-applied; playbooks = task + criteria | rejected: playbooks (a skill is one already); knowledge ≈ R-lines | Cognition claims |
+| AGENTS.md convention | https://agents.md | one prescribed instruction file many tools read | adopted (confirms): repo instructions win; the kb is the learned layer | 30+ tools read it |
+| A-MEM (arXiv 2502.12110) | https://arxiv.org/abs/2502.12110 | linked, structured notes beat flat logs | adopted (confirms): INDEX + typed files · rejected: embeddings (D1) | paper benchmarks |
+| context-memory (mdskills) | https://www.mdskills.ai/skills/context-memory | SQLite + FTS5 search over memory | rejected: a 15k-token kb fits in one read; search adds a tool and no recall | none shown |
 
-## Anthropic: context engineering
-- facts: structured note-taking outside the context window; just-in-time loading via paths/identifiers; subagents return condensed summaries
-- take: confirms kb = pointers, read on demand
-- src: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
-
-## Superpowers (obra, MIT)
-- what: Claude Code plugin, ~15 skills: brainstorming → worktrees (clean test baseline) → writing-plans → subagent-driven-development / executing-plans → TDD → requesting-code-review → finishing-a-development-branch
-- also: systematic-debugging (root cause first), verification-before-completion, receiving-code-review, dispatching-parallel-agents, writing-skills
-- facts: no memory across sessions
-- take: clean baseline · root cause before fix · fresh evidence before "done" · verify review feedback before agreeing
-- skip: test-first everywhere, 2–5 min task plans
-- src: https://github.com/obra/superpowers
-
-## Agent OS (Builder Methods)
-- what: 3 layers: standards (how), product (mission, roadmap, tech-stack), specs (what next)
-- facts: `/shape-spec` asks questions + identifies similar features in the codebase to reference; v3 defers spec writing to the harness plan mode; `/discover-standards` derives standards from code; index.yml picks relevant standards
-- take: precedents (confirms) · standards from code · plan via harness plan mode
-- skip: product mission/roadmap files, standards index
-- src: https://buildermethods.com/agent-os/concepts · https://github.com/buildermethods/agent-os/discussions/310
-
-## Kiro (AWS)
-- what: steering files product.md / tech.md / structure.md always loaded + per-feature specs requirements.md / design.md / tasks.md
-- facts: acceptance criteria in EARS: "WHEN x THE SYSTEM SHALL y"; quick spec skips approval gates; tasks run in dependency waves
-- take: repo-level layer (`_repo/`) · EARS format for checks · small/large modes
-- skip: 3 spec docs per feature
-- src: https://kiro.dev/docs/cli/steering/ · https://kiro.dev/docs/specs/index
-
-## GitHub Spec Kit
-- what: constitution → specify → clarify → plan → tasks → implement
-- facts: brownfield works mostly via the workflow; community `brownfield-bootstrap` extension derives constitution from code; Thoughtworks: teams still experimenting
-- take: constitution ≈ our R-lines (confirms)
-- skip: spec-first pipeline
-- src: https://www.braingrid.ai/blog/github-spec-kit-tutorial-existing-project · https://www.thoughtworks.com/en-au/radar/languages-and-frameworks/github-spec-kit
-
-## BMAD method
-- what: persona agents (architect, PM…); brownfield `document-project` scan
-- facts: community Claude skill version is read-only, modes Create / Update / Validate
-- take: update/validate modes for kb-check.sh
-- skip: personas, codebase flattening
-- src: https://cdn.jsdelivr.net/npm/@ptnglobal/bmad-method@4.43.1/docs/working-in-the-brownfield.md
-
-## Cline Memory Bank
-- what: memory-bank/ with projectbrief, productContext, activeContext, systemPatterns, techContext, progress
-- facts: docs recommend short files, activeContext = current state only
-- take: nothing new (same idea; we enforce budgets, they recommend)
-- src: https://docs.cline.bot/features/memory-bank.md
+## round 1 (2026-10-09, each read in full)
+- Anthropic harness post · Anthropic context engineering · Superpowers (obra) · Agent OS · Kiro · GitHub Spec Kit · BMAD · Cline Memory Bank
+- taken then: smoke test at start, clean end, root cause first, fresh evidence before "done", precedents (`reuse:`), standards from code, plan via harness plan mode
+- skipped then: progress log, test-first everywhere, 2-5 min task plans, spec docs per feature, personas, codebase flattening, mission/roadmap files
+- sources: https://github.com/obra/superpowers · https://buildermethods.com/agent-os/concepts · https://kiro.dev/docs/specs/index · https://www.thoughtworks.com/en-au/radar/languages-and-frameworks/github-spec-kit · https://cdn.jsdelivr.net/npm/@ptnglobal/bmad-method@4.43.1/docs/working-in-the-brownfield.md · https://docs.cline.bot/features/memory-bank.md

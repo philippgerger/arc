@@ -1,5 +1,5 @@
 verified: {{DATE}} · budget: 20 lines · feature: {{FEATURE}} · {{PURPOSE}}
-kb of the ARC skill (AI-only). Read this, state.md, rules.md at start; other files only when the task needs them. Never read `.context/_archive/` or `.context/scratch/`.
+kb of the ARC skill (AI-only). Read this, state.md, rules.md, open.md at start; other files only when the task needs them. Never read `.context/_archive/` or `.context/scratch/`.
 
 | file | holds | read when |
 |---|---|---|

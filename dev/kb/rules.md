@@ -1,4 +1,4 @@
-verified: 2026-10-13 · invariants of the skill (each was a real defect in the original; never reintroduce)
+verified: 2026-10-14 · invariants of the skill (each was a real defect in the original; never reintroduce)
 
 ## portability
 - R1 scripts are POSIX `sh` (original was zsh-only; zsh missing on stock Linux/CI)
@@ -26,3 +26,7 @@ verified: 2026-10-13 · invariants of the skill (each was a real defect in the o
 - R19 scripts/check.sh is read-only and advisory; new kb hygiene rules go there as checks, not as more skill text
 - R20 the skill never deletes or moves files outside `.context/kb/` on its own (owner 2026-10-13: scratch is used by tools and kb lines; nothing may break or get lost); check.sh reports scratch as info only
 - R21 existing kbs are never mass-rewritten: findings get fixed in touched lines only; condensing never drops R/D lines or still-true traps (owner 2026-10-13)
+- R22 the kb format is frozen for existing kbs: a change must be read by the skill without a migration, or upgraded one file at a time (owner 2026-10-14)
+- R23 a new check in check.sh that an existing kb cannot satisfy is an `i` line, never a `!` finding
+- R24 a rule stays only with a cost (ROADMAP) and evidence that it is followed or needed; a wording rule nobody follows gets cut (evidence.md)
+- R25 the skill text names no WILD repo, vault, harness or tracker; repo specifics live in the kb R-lines of that repo

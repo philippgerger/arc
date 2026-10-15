@@ -1,20 +1,17 @@
-verified: 2026-10-13 · replace lines, never append versions
+verified: 2026-10-14 · replace lines, never append versions
 
 ## repo / branch
-- repo: github.com/philippgerger/arc (renamed from stick-and-poke; private; co-workers need access) · base `main` (6df1448 = original skill)
-- branch `improve/universal-repo-fit`: v1 portability fixes + ROADMAP + dev kb (merged into the v2 branch)
-- branch `philippgerger/rl3c3`: v2 = rename to ARC + light-by-default + check.sh + README (D9-D14)
+- repo: github.com/philippgerger/arc (private; co-workers need access) · base `main` (85d903a = v2 as installed)
+- branch `philippgerger/arc-v3`: v3 review and rebuild (worktree `~/.claude/skill-worktrees/arc-v3`, never the installed copy)
 
 ## done
-- v1 review fixes (rules.md R1-R18), research of 7 tools (research.md)
-- v2: name `arc`, `/arc <cmd>` commands, size-scaled loop, ids + line-length rules, scratch/tools hygiene, `init.sh --from`, `scripts/check.sh`, README for co-workers
-- check.sh validated read-only on a real kb (bcp-app spokane, 2 features, ~450 lines): found stale migration paths, reused prefixes, 1.4 GB scratch, tools reading scratch
+- v1 review fixes (rules.md R1-R18), research round 1 (research.md)
+- v2: name `arc`, `/arc <cmd>` commands, size-scaled loop, ids + line-length rules, scratch/tools hygiene, `init.sh --from`, `scripts/check.sh`, README
+- v3: evidence from 23 sessions (evidence.md), research round 2 (research.md), review table (review.md), decisions D15-D24, SKILL.md and references rewritten, check.sh stale infos, CHANGELOG, evals (evidence.md § evals)
 
 ## next
-- owner review of v2; PR when asked
-- owner install switched 2026-10-13: `~/.claude/skills/arc` (clone of main); old skill + kb snapshot of all workspaces in `~/.claude/skill-backups/` (rollback: move `stick-and-poke-2026-10-13` back, remove `skills/arc`)
-- update the install: `git -C ~/.claude/skills/arc pull`
-- phase 3 evals (ROADMAP) before sharing widely
+- owner review of the v3 PR; the owner merges, then `git -C ~/.claude/skills/arc pull`
+- trigger tests (ROADMAP status) · repeat the evals after the next rule change
 
 ## blockers
 - none

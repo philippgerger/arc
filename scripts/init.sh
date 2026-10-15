@@ -9,7 +9,7 @@ from=""; purpose="(one-line purpose)"
 if [ "$1" = "--from" ]; then from=$2; [ -n "$from" ] || { echo "--from needs a path"; exit 1; }
 elif [ -n "$1" ]; then purpose=$1; fi
 [ -z "$feature" ] && { echo "usage: init.sh <feature> [purpose | --from <kb dir>]"; exit 1; }
-case $feature in */*|.*|-*) echo "feature must be a plain name (no '/', no leading '.' or '-')"; exit 1;; esac
+case $feature in */*|.*|-*|_*) echo "feature must be a plain name (no '/', no leading '.', '-' or '_')"; exit 1;; esac
 if [ -n "$from" ]; then
   [ -f "$from/INDEX.md" ] || { echo "not a kb (no INDEX.md): $from"; exit 1; }
   from=$(cd "$from" && pwd)
